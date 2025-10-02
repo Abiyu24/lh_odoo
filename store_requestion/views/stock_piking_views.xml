@@ -1,0 +1,27 @@
+<odoo>
+
+
+    <record id="view_picking_form_custom" model="ir.ui.view">
+        <field name="name">stock.picking.form.custom</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_submit_for_approval"
+                        type="object"
+                        string="Submit for Approval"
+                        attrs="{'invisible': [('approval_state', '!=', 'draft')]}"
+                        class="btn-primary"/>
+                <button name="action_approve_receipt"
+                        type="object"
+                        string="Approve"
+                        attrs="{'invisible': [('approval_state', '!=', 'waiting_approval')]}"
+                        groups="store_requestion.group_finance_manager"
+                        class="btn-success"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

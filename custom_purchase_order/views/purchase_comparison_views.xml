@@ -1,0 +1,51 @@
+<odoo>
+    <record id="view_purchase_comparison_sheet_form" model="ir.ui.view">
+        <field name="name">purchase.comparison.sheet.form</field>
+        <field name="model">purchase.comparison.sheet</field>
+        <field name="arch" type="xml">
+            <form string="Comparison Sheet">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="state"/>
+                    </group>
+                    <notebook>
+                        <page string="Quotations">
+                            <field name="purchase_order_ids" readonly="1">
+                                <tree>
+                                    <field name="vendor_id"/>
+                                    <field name="total_amount"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Comparison Lines">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="supplier_id"/>
+                                    <field name="product_id"/>
+                                    <field name="unit_price"/>
+                                    <field name="total_price"/>
+                                    <field name="payment_terms"/>
+                                    <field name="delivery_time"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_purchase_comparison_sheet" model="ir.actions.act_window">
+        <field name="name">Quotation Comparison</field>
+        <field name="res_model">purchase.comparison.sheet</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_purchase_comparison_sheet_root"
+              name="Quotation Comparison"
+              parent="purchase.menu_purchase_config"
+              action="action_purchase_comparison_sheet"/>
+</odoo>
